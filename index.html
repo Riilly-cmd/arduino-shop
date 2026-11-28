@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arduino Shop</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #080b12;
+    color: white;
+}
+
+header {
+    background: #101827;
+    padding: 30px 15px;
+    text-align: center;
+    border-bottom: 2px solid #168cff;
+}
+
+header h1 {
+    font-size: 36px;
+    margin: 0;
+    color: #168cff;
+}
+
+nav {
+    background: #111827;
+    padding: 17px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 12px;
+    font-weight: bold;
+}
+
+nav a:hover { color: #168cff; }
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 25px;
+}
+
+h2 { color: #168cff; }
+
+#search {
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid #34445e;
+    background: #121e30;
+    color: white;
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+#search::placeholder { color: #b7c3d3; }
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.product {
+    background: #121e30;
+    border: 1px solid #263b59;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.product:hover {
+    border-color: #168cff;
+    transform: translateY(-4px);
+}
+
+.product img {
+    width: 100%;
+    height: 165px;
+    object-fit: contain;
+    background: white;
+    border-radius: 8px;
+    padding: 8px;
+}
+
+.product h3 { color: white; }
+
+.description {
+    color: #c4cfdf;
+    min-height: 40px;
+}
+
+.price {
+    color: #35a3ff;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+button {
+    background: #168cff;
+    color: white;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover { background: #006bd6; }
+
+.cart {
+    background: #121e30;
+    border: 1px solid #263b59;
+    border-radius: 12px;
+    padding: 22px;
+    margin-top: 40px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #34445e;
+}
+
+.remove { background: #dc3545; }
+.remove:hover { background: #a71d2a; }
+
+footer {
+    background: #101827;
+    color: #b7c3d3;
+    text-align: center;
+    padding: 25px;
+    margin-top: 45px;
+    border-top: 1px solid #263b59;
+}
+</style>
+<style>
+#particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    background: transparent;
+}
+
+body {
+    background: #050914;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>⚡ Arduino Shop</h1>
+    <p>Elektronika pre tvoje nápady</p>
+</header>
+
+<nav>
+    <a href="#domov">Domov</a>
+    <a href="#produkty">Produkty</a>
+    <a href="#kosik">Košík 🛒</a>
+</nav>
+
+<div class="container" id="domov">
+
+<h2>Vitaj v Arduino Shope!</h2>
+<p>Nájdi súčiastky pre svoje elektronické projekty.</p>
+
+<h2 id="produkty">Naše produkty</h2>
+
+<input id="search" type="text"
+placeholder="🔍 Hľadať súčiastku..."
+oninput="searchProducts()">
+<div class="products">
+
+<div class="product" data-name="Arduino UNO">
+<img src="https://cdn.sparkfun.com/assets/e/6/4/d/3/521fbd9e757b7fe6668b4568.png" alt="Arduino UNO">
+<h3>Arduino UNO</h3>
+<p class="description">Vývojová doska pre projekty.</p>
+<p class="price">15 €</p>
+<button onclick="addToCart('Arduino UNO',15)">Do košíka</button>
+</div>
+
+<div class="product" data-name="Arduino Nano">
+<img src="/images/arduino-nano.jpg" alt="Arduino Nano">
+<h3>Arduino Nano</h3>
+<p class="description">Malá vývojová doska.</p>
+<p class="price">8 €</p>
+<button onclick="addToCart('Arduino Nano',8)">Do košíka</button>
+</div>
+
+<div class="product" data-name="HC-SR04">
+<img src="https://rapidroboticsaustralia.com/cdn/shop/files/HC-SR04Module_3083482b-663a-4f32-b909-4c2e60898439.jpg?v=1726877831&width=2000" alt="HC-SR04">
+<h3>HC-SR04</h3>
+<p class="description">Ultrazvukový senzor vzdialenosti.</p>
+<p class="price">3 €</p>
+<button onclick="addToCart('HC-SR04',3)">Do košíka</button>
+</div>
+
+<div class="product" data-name="DHT11">
+<img src="https://electro-robo.com/cdn/shop/files/DHT11_Humidity_and_Temperature_Sensor_Module2.jpg?v=1768301847" alt="DHT11">
+<h3>DHT11</h3>
+<p class="description">Senzor teploty a vlhkosti.</p>
+<p class="price">4 €</p>
+<button onclick="addToCart('DHT11',4)">Do košíka</button>
+</div>
+
+<div class="product" data-name="RC522 RFID">
+<img src="https://i.ebayimg.com/images/g/pNcAAOSwS4hmRyHp/s-l1200.jpg" alt="RC522 RFID">
+<h3>RC522 RFID</h3>
+<p class="description">RFID čítačka kariet.</p>
+<p class="price">4 €</p>
+<button onclick="addToCart('RC522 RFID',4)">Do košíka</button>
+</div>
+
+<div class="product" data-name="SG90 Servo">
+<img src="https://unitronic-online.com/web/image/product.product/11151/image_1024/%5BSG90%5D%20Servomotor%20SG90%20180%20Grados%201.3kg?unique=2350359" alt="SG90 Servo">
+<h3>SG90 Servo</h3>
+<p class="description">Malý servomotor.</p>
+<p class="price">3 €</p>
+<button onclick="addToCart('SG90 Servo',3)">Do košíka</button>
+</div>
+
+<div class="product" data-name="RGB LED">
+<img src="https://tekshack.com/cdn/shop/files/614cMy1Ha2L.jpg?v=1756499123&width=1200" alt="RGB LED">
+<h3>RGB LED</h3>
+<p class="description">Farebná LED dióda.</p>
+<p class="price">1 €</p>
+<button onclick="addToCart('RGB LED',1)">Do košíka</button>
+</div>
+
+<div class="product" data-name="4x4 Keypad">
+<img src="https://i.ebayimg.com/images/g/Kg0AAOSw3YtmML9z/s-l500.jpg" alt="4x4 Keypad">
+<h3>4×4 Keypad</h3>
+<p class="description">Matica 16 tlačidiel.</p>
+<p class="price">4 €</p>
+<button onclick="addToCart('4x4 Keypad',4)">Do košíka</button>
+</div>
+
+<div class="product" data-name="Relé modul">
+<img src="https://cdn.webshopapp.com/shops/144750/files/313023492/1-channel-5v-module-suitable-for-arduino.jpg" alt="Relé modul">
+<h3>Relé modul</h3>
+<p class="description">Modul na ovládanie obvodov.</p>
+<p class="price">3 €</p>
+<button onclick="addToCart('Relé modul',3)">Do košíka</button>
+</div>
+
+<div class="product" data-name="Breadboard">
+<img src="https://www.kitkraft.in/cdn/shop/files/400_points_breadboard_1.png?v=1752597803&width=1200" alt="Breadboard">
+<h3>Breadboard</h3>
+<p class="description">Nepájivé kontaktné pole.</p>
+<p class="price">3 €</p>
+<button onclick="addToCart('Breadboard',3)">Do košíka</button>
+</div>
+
+<div class="product" data-name="Jumper káble">
+<img src="https://images.tcdn.com.br/img/img_prod/650361/20x_jumper_premium_para_protoboard_macho_x_macho_com_30cm_4570_1_2d84904cc7ecd129e2a5713f4489272d.png" alt="Jumper káble">
+<h3>Jumper káble</h3>
+<p class="description">Prepojovacie vodiče.</p>
+<p class="price">2 €</p>
+<button onclick="addToCart('Jumper káble',2)">Do košíka</button>
+</div>
+
+<div class="product" data-name="74HC595">
+<img src="https://cdn.awsli.com.br/800x800/2539/2539636/produto/193544845/8fcd4be17e.jpg" alt="74HC595">
+<h3>74HC595</h3>
+<p class="description">Posuvný register.</p>
+<p class="price">1 €</p>
+<button onclick="addToCart('74HC595',1)">Do košíka</button>
+</div>
+
+</div>
+
+<div class="cart" id="kosik">
+<h2>🛒 Nákupný košík</h2>
+<div id="cartItems"><p>Košík je prázdny.</p></div>
+<h3>Spolu: <span id="total">0.00</span> €</h3>
+<button onclick="clearCart()">Vyprázdniť košík</button>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 Arduino Shop</p>
+<p>Elektronika pre každého nadšenca.</p>
+</footer>
+
+<script>
+let cart = [];
+
+function addToCart(name, price) {
+    cart.push({name, price});
+    updateCart();
+}
+
+function removeFromCart(index) {
+    cart.splice(index, 1);
+    updateCart();
+}
+
+function clearCart() {
+    cart = [];
+    updateCart();
+}
+
+function updateCart() {
+    const cartItems = document.getElementById("cartItems");
+    const totalElement = document.getElementById("total");
+
+    cartItems.innerHTML = "";
+    let total = 0;
+
+    if (cart.length === 0) {
+        cartItems.innerHTML = "<p>Košík je prázdny.</p>";
+    }
+
+    cart.forEach((item, index) => {
+        total += item.price;
+
+        const div = document.createElement("div");
+        div.className = "cart-item";
+
+        const name = document.createElement("span");
+        name.textContent = item.name + " – " + item.price + " €";
+
+        const button = document.createElement("button");
+        button.className = "remove";
+        button.textContent = "Odstrániť";
+        button.onclick = () => removeFromCart(index);
+
+        div.appendChild(name);
+        div.appendChild(button);
+        cartItems.appendChild(div);
+    });
+
+    totalElement.textContent = total.toFixed(2);
+}
+
+function searchProducts() {
+    const search = document.getElementById("search").value.toLowerCase();
+    const products = document.querySelectorAll(".product");
+
+    products.forEach(product => {
+        const name = product.dataset.name.toLowerCase();
+        product.style.display = name.includes(search) ? "block" : "none";
+    });
+}
+</script>
+<script>
+animate();
+</script>
+<canvas id="particles"></canvas>
+</body>
+</html>
+
